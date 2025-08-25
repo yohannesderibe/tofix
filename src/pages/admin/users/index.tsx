@@ -8,6 +8,8 @@ import Pagination from "../../../components/users/Pagination";
 import UserRow from "../../../components/users/UserRow";
 import UserModal from "../../../components/users/UserModal";
 import { v4 as uuidv4 } from "uuid";
+import { useAuth } from "../../../context/AuthContext"; // Importing useAuth
+
 
 const Users: React.FC = () => {
   const [data, setData] = useState<User[]>([]);
@@ -19,6 +21,8 @@ const Users: React.FC = () => {
 
   const [isModalOpen, setModalOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
+
+   const { hasPrivilege } = useAuth(); // Accessing hasPrivilege from AuthContext
 
   useEffect(() => {
     (async () => {
@@ -153,14 +157,17 @@ const Users: React.FC = () => {
     <SearchBar query={query} onChange={setQuery} />
   </div>
 
+
   {/* Add button */}
   <div className="flex justify-center sm:justify-end w-full sm:w-auto">
-    <button
+{hasPrivilege("add_user") && (    
+  <button
       onClick={handleOpenAdd}
       className="px-3 py-1.5 sm:px-4 sm:py-2 bg-green-600 text-white rounded-md text-xs sm:text-sm font-medium shadow hover:bg-green-700 transition-colors"
     >
       + Add New User
     </button>
+)}
   </div>
 </div>
 

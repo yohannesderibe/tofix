@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useMemo } from "react";
 import ReusableTable from "../../../components/table/table";
-import roleApi, { type CreateRoleRequest, type Privilege } from "../../../api/admin/Roles/roles";
-import type { Role } from "../../../types/Role";
+// import roleApi, { type CreateRoleRequest, type Privilege } from "../../../api/admin/Roles/roles";
+// import type { Role } from "../../../types/Role";
+import roleApi, {  CreateRoleRequest,  Privilege } from "../../../api/admin/Roles/roles";
+import  { Role } from "../../../types/Role";
 import DeleteRoleModal from "../../../components/Roles/DeleteRoleModal";
 import AddRoleModal from "../../../components/Roles/AddRoleModal";
 import EditRoleModal from "../../../components/Roles/EditRoleModal";
@@ -17,7 +19,7 @@ import {
  
 } from "@mui/material";
 import Pagination from "../../../components/users/Pagination";
-import { Tooltip } from "@mui/material"; // if you’re using MUI, otherwise use your own tooltip
+import { Tooltip } from "@mui/material"; 
 
 import {
   Add as AddIcon,
@@ -28,9 +30,9 @@ import {
 } from "@mui/icons-material";
 
 const Roles = () => {
-  const [roles, setRoles] = useState<Role[]>([]);
-  const [privileges, setPrivileges] = useState<Privilege[]>([]);
-  const [filteredRoles, setFilteredRoles] = useState<Role[]>([]);
+  const [roles, setRoles] = useState<Role[string|null]>([]);
+  const [privileges, setPrivileges] = useState<Privilege[privileges|null]>([]);
+  const [filteredRoles, setFilteredRoles] = useState<Role[string|null]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [menuAnchor, setMenuAnchor] = useState<null | HTMLElement>(null);
   const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
@@ -91,7 +93,7 @@ const pageData = useMemo(() => {
   return filteredRoles.slice(start, start + pageSize);
 }, [filteredRoles, page, pageSize]);
 
-  const formatDate = (value: string) => {
+  const formatDate = (value) => {
     if (!value) return '';
     const d = new Date(value);
     if (!isNaN(d.getTime())) {
@@ -102,7 +104,7 @@ const pageData = useMemo(() => {
   };
 
   // Menu handlers
-  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>, id: number) => {
+  const handleMenuOpen = (event, id) => {
     setMenuAnchor(event.currentTarget);
     setSelectedRoleId(id);
   };
@@ -225,7 +227,7 @@ const handleConfirmDelete = async () => {
     { label: "Actions", key: "actions", align: "center" },
   ]}
   data={pageData}   // ✅ use paginated data
-  renderRow={(row: Role, index: number) => (
+  renderRow={(row, index) => (
     <tr key={row.id ?? `${row.name}-${index}`}>
       <td className="px-4 py-2">{(page - 1) * pageSize + index + 1}</td>
       <td className="px-4 py-2">{row.name}</td>
@@ -298,14 +300,14 @@ const handleConfirmDelete = async () => {
       <AddRoleModal
         open={addDialogOpen}
         onClose={() => setAddDialogOpen(false)}
-        onSubmit={async (data: { name: string; description: string; privileges?: string[] }) => {
-          const payload: CreateRoleRequest = {
+        onSubmit={async (data) => {
+          const payload = {
             roleName: data.name,
             roleDescription: data.description,
             createdAt: new Date().toISOString(),
             privilegeIds: (data.privileges || [])
               .map((pName) => privileges.find((p) => p.name === pName)?.id)
-              .filter((id): id is number => typeof id === 'number'),
+              .filter((id) => typeof id === 'number'),
           };
           try {
             const result = await roleApi.createRole(payload);
@@ -327,7 +329,7 @@ const handleConfirmDelete = async () => {
               setFilteredRoles((prev) => [newRole, ...prev]);
             }
             setAddDialogOpen(false);
-          } catch (e: any) {
+          } catch (e) {
             console.error("Failed to create role:", e);
             alert(e?.message || 'Failed to create role');
           }
@@ -342,29 +344,53 @@ const handleConfirmDelete = async () => {
           setEditRoleData(null);
         }}
         role={editRoleData}
-        onSubmit={(updatedData: Role) => {
+        onSubmit={async (updatedData) => {
           if (!editRoleData) return;
 
-          const updatedRole = {
-            ...editRoleData,
-            ...updatedData, // name, description, privileges
-            // keep createdAt from editRoleData
-          };
+          try {
+            // Prepare the payload for the API call
+            const payload = {
+              roleName: updatedData.name,
+              roleDescription: updatedData.description,
+              createdAt: editRoleData.createdAt,
+              privilegeIds: (updatedData.privileges || [])
+                .map((pName) => privileges.find((p) => p.name === pName)?.id)
+                .filter((id) => typeof id === 'number'),
+            };
 
-          setRoles((prev) =>
-            prev.map((role) =>
-              role.id === updatedRole.id ? updatedRole : role
-            )
-          );
+            // Call the API to update the role
+            await roleApi.updateRole(editRoleData.id, payload);
 
-          setFilteredRoles((prev) =>
-            prev.map((role) =>
-              role.id === updatedRole.id ? updatedRole : role
-            )
-          );
+            // Refresh the roles list from the server to ensure we have the latest data
+            try {
+              const fresh = await roleApi.getRoles();
+              setRoles(Array.isArray(fresh) ? fresh : []);
+              setFilteredRoles(Array.isArray(fresh) ? fresh : []);
+            } catch (refreshErr) {
+              console.error('Failed to refresh roles after update:', refreshErr);
+              // Fallback: update local state optimistically
+              const updatedRole = {
+                ...editRoleData,
+                ...updatedData,
+              };
+              setRoles((prev) =>
+                prev.map((role) =>
+                  role.id === updatedRole.id ? updatedRole : role
+                )
+              );
+              setFilteredRoles((prev) =>
+                prev.map((role) =>
+                  role.id === updatedRole.id ? updatedRole : role
+                )
+              );
+            }
 
-          setEditDialogOpen(false);
-          setEditRoleData(null);
+            setEditDialogOpen(false);
+            setEditRoleData(null);
+          } catch (e) {
+            console.error("Failed to update role:", e);
+            alert(e?.message || 'Failed to update role');
+          }
         }}
       />
     </div>

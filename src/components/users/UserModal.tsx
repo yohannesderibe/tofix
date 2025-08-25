@@ -41,6 +41,7 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
   const [roles, setRoles] = useState<Role[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const { register, handleSubmit, reset } = useForm<FormValues>({
     defaultValues: {
@@ -61,8 +62,7 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
         const fetchedRoles = await authApi.getRoles();
         setRoles(fetchedRoles);
         setError(null);
-        
-        // Set default role to empty string (Select role) if not editing
+
         if (!initial) {
           reset({
             firstName: "",
@@ -77,7 +77,6 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
       } catch (err) {
         console.error("Error fetching roles:", err);
         setError("Failed to load roles");
-        // Fallback to empty array if API fails
         setRoles([]);
       } finally {
         setLoading(false);
@@ -91,9 +90,11 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
 
   useEffect(() => {
     if (initial && roles.length > 0) {
-      // Find the role ID that matches the initial role (could be name or ID)
-      const initialRoleId = roles.find(r => r.name === initial.role || String(r.id) === String(initial.role))?.id.toString() || "";
-      
+      const initialRoleId =
+        roles.find(
+          (r) => r.name === initial.role || String(r.id) === String(initial.role)
+        )?.id.toString() || "";
+
       reset({
         firstName: initial.firstName || "",
         lastName: initial.lastName || "",
@@ -120,43 +121,42 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
 
   const onSubmit = async (data: FormValues) => {
     try {
-      // Validate role selection
-      if (!data.role || data.role.trim() === "") {
-        alert("Please select a valid role before proceeding.");
-        return;
-      }
-      
-      // Ensure the selected role exists in available roles
-      const selectedRole = roles.find(r => String(r.id) === data.role);
+      setSaving(true);
+
+      const selectedRole = roles.find((r) => String(r.id) === data.role);
       if (!selectedRole) {
-        alert("The selected role is not valid. Please choose from available roles.");
+        alert("The selected role is not valid.");
         return;
       }
-      
-      // Send the role ID as string to backend
-      const payload = {
-        ...data,
-        role: String(selectedRole.id) // Use the role ID from the role object
-      };
-      
+
+      const payload = { ...data, role: String(selectedRole.id) };
       await onSave(payload);
       onClose();
     } catch (error) {
       console.error("Error in form submission:", error);
-      throw error;
+    } finally {
+      setSaving(false);
     }
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-2xl bg-white rounded-lg shadow-lg">
+      <div className="w-full max-w-2xl bg-white rounded-lg shadow-lg relative">
+        {/* Fullscreen Loader Overlay (only inside modal) */}
+        {saving && (
+          <div className="absolute inset-0 bg-white/70 flex items-center justify-center z-50 rounded-lg">
+            <div className="w-12 h-12 border-4 border-green-600 border-t-transparent rounded-full animate-spin"></div>
+          </div>
+        )}
+
         <div className="flex items-center justify-between px-6 py-4 border-b">
           <h3 className="text-xl font-semibold text-gray-900">
             {isEdit ? "Update User Information" : "Add New User"}
           </h3>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"
+            disabled={saving} // prevent closing while saving
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 disabled:opacity-50"
           >
             ✕
           </button>
@@ -197,9 +197,10 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
                   Mobile Phone <span className="text-red-500">*</span>
                 </label>
                 <div className="flex">
-                  <select 
-                   aria-label="Country code"
-                  className="px-3 py-2 border border-gray-300 rounded-l-md bg-gray-50">
+                  <select
+                    aria-label="Country code"
+                    className="px-3 py-2 border border-gray-300 rounded-l-md bg-gray-50"
+                  >
                     <option>+251</option>
                   </select>
                   <input
@@ -240,22 +241,24 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
                     {error}
                   </div>
                 ) : (
-              <select
-                {...register("role", { required: true })}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md"
-                disabled={roles.length === 0}
-              >
-                <option value="">Select role</option>
-                {roles.map((role) => (
-                  <option key={role.id} value={role.id}>
-                    {role.name}
-                  </option>
-                ))}
-              </select>
+                  <select
+                    {...register("role", { required: true })}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                    disabled={roles.length === 0}
+                  >
+                    <option value="">Select role</option>
+                    {roles.map((role) => (
+                      <option key={role.id} value={role.id}>
+                        {role.name}
+                      </option>
+                    ))}
+                  </select>
                 )}
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Remark</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Remark
+                </label>
                 <input
                   {...register("address")}
                   placeholder="Type your remark..."
@@ -270,13 +273,16 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
+              disabled={saving}
+              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-md hover:bg-green-700"
+              disabled={saving}
+              className={`px-4 py-2 text-sm font-medium text-white rounded-md 
+                ${saving ? "bg-green-400 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"}`}
             >
               {isEdit ? "Update" : "Add User"}
             </button>

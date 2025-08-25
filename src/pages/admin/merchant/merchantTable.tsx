@@ -1,8 +1,9 @@
-import  { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { fetchMerchants } from "../../../api/admin/MerchantTable";
-import  MerchantTable from "../../../components/table/merchantTable/MerchantTable";
+import MerchantTable from "../../../components/table/merchantTable/MerchantTable";
 import { useNavigate } from "react-router-dom";
 import type { Merchant } from "../../../types/Merchant";
+import { useAuth } from "../../../context/AuthContext"; // Importing useAuth
 // import { useLocation } from 'react-router-dom';
 
 const MerchantDashboard = () => {
@@ -13,6 +14,7 @@ const MerchantDashboard = () => {
   const [allMerchants, setAllMerchants] = useState<Merchant[]>([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const { hasPrivilege } = useAuth(); // Accessing hasPrivilege from AuthContext
 
 useEffect(() => {
   const getAll = async () => {
@@ -83,13 +85,15 @@ const setMerchants = (updater: any) => {
     className="w-full md:w-1/3 px-4 py-2 rounded-full bg-gray-100 focus:outline-none focus:ring-2 focus:ring-green-400"
   />
 
-  {/* ➕ Add Merchant Button second */} 
-  <button 
-    onClick={() => navigate("/business-details")}  
-    className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md"
-  >
-    + Add Merchant
-  </button>
+  {/* ➕ Add Merchant Button second - Only show if user has "Add Merchant" privilege */}
+  {hasPrivilege("add_merchant") && (
+    <button 
+      onClick={() => navigate("/business-details")}  
+      className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md"
+    >
+      + Add Merchant
+    </button>
+  )}
 </div>
 
 

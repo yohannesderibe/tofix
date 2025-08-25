@@ -20,6 +20,7 @@ import DriveFileRenameOutlineIcon from "@mui/icons-material/DriveFileRenameOutli
 import DisabledByDefaultIcon from "@mui/icons-material/DisabledByDefault";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { useAuth } from "../../context/AuthContext"; // Importing useAuth
 
 // interface User {
 //   id: string;
@@ -84,6 +85,7 @@ const UserRow = ({ user, onEdit, onToggleStatus, onDelete }) => {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const menuOpen = Boolean(anchorEl);
+  const { hasPrivilege } = useAuth(); // Accessing hasPrivilege from AuthContext
 
   const handleMenuClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -165,6 +167,7 @@ const UserRow = ({ user, onEdit, onToggleStatus, onDelete }) => {
               'aria-labelledby': 'actions-button',
             }}
           >
+            
             <StyledMenuItem
               onClick={() => {
                 handleMenuClose();
@@ -210,23 +213,26 @@ const UserRow = ({ user, onEdit, onToggleStatus, onDelete }) => {
                 primaryTypographyProps={{ fontSize: '14px' }}
               />
             </StyledMenuItem>
-
+{hasPrivilege("delete_user") && (
             <StyledMenuItem 
               onClick={handleDeleteClick} 
               style={{ color: menuItemStyles.delete.color }}
-            >
+            > 
               <ListItemIcon>
                 <DeleteOutlineIcon 
                   fontSize="small" 
                   style={{ color: menuItemStyles.delete.iconColor }} 
                 />
               </ListItemIcon>
+             
               <ListItemText 
                 primary="Delete User" 
                 primaryTypographyProps={{ fontSize: '14px' }}
-              />
+              /> 
             </StyledMenuItem>
+          )}
           </StyledMenu>
+          
         </TableCell>
       </TableRow>
 

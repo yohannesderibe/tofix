@@ -293,16 +293,7 @@ const mapToUser = (raw: any): User => {
 export const fetchUsers = async (): Promise<User[]> => {
   try {
     const response = await requestWithFallback('get', [
-      '/Appusers/viewall',
-      '/Appusers/all',
-      '/AppUser/viewall',
-      '/AppUser/all',
-      '/User/all',
-      '/Users/all',
-      '/User/viewall',
-      '/Users/viewall',
-      '/User',
-      '/Users',
+     '/AppUser/viewall'
     ]);
     const data = response.data as any;
 
@@ -349,12 +340,8 @@ export const addUser = async (payload: Omit<User, 'id'>): Promise<User> => {
 
     console.log('Creating user with payload (mapped):', createPayload);
     const response = await requestWithFallback('post', [
-      '/Appusers/create',
-      '/AppUser/create',
-      '/User/create',
-      '/Users/create',
-      '/User',
-      '/Users',
+      '/AppUser/create'
+      
     ], { data: createPayload });
     console.log('User created successfully:', response.data);
     return mapToUser(response.data);

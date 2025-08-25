@@ -16,6 +16,7 @@ const ForgotPassword = lazy(() => import('../pages/auth/ForgotPassword'));
 const Otp = lazy(() => import('../pages/auth/OTPForm'));
 const ChangePassword = lazy(() => import('../pages/auth/ChangePassword'));
 const SetPassword = lazy(()=>import ('../pages/auth/SetPassword'))
+const UserSetPassword = lazy(()=>import ('../pages/auth/appusers/SetPassword'))
 
 // Lazy-loaded Admin Pages
 const AdminDash = lazy(() => import('../pages/admin/Dashboard'));
@@ -111,7 +112,10 @@ const AppRoutes: React.FC = () => {
         <Route path="/otp" element={<Otp />} />
         <Route path="/change-password" element={<ChangePassword />} />
         <Route path="/merchant/:id/qr" element={<SpecifQR />} />
-        <Route path="/SetPassword" element={<SetPassword />}  />
+        <Route path="/SetPassword" element={<SetPassword  />}  />
+        <Route path="appusers/SetPassword" element={<UserSetPassword />}  />
+      
+
         {/* Admin Routes */}
         <Route 
           path="/admin-dash" 
