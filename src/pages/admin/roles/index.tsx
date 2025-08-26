@@ -1,9 +1,9 @@
-import React, { useEffect, useState, useMemo } from "react";
+import  { useEffect, useState, useMemo } from "react";
 import ReusableTable from "../../../components/table/table";
 // import roleApi, { type CreateRoleRequest, type Privilege } from "../../../api/admin/Roles/roles";
 // import type { Role } from "../../../types/Role";
-import roleApi, {  CreateRoleRequest,  Privilege } from "../../../api/admin/Roles/roles";
-import  { Role } from "../../../types/Role";
+import roleApi, {  type CreateRoleRequest,  type Privilege } from "../../../api/admin/Roles/roles";
+import  { type Role } from "../../../types/Role";
 import DeleteRoleModal from "../../../components/Roles/DeleteRoleModal";
 import AddRoleModal from "../../../components/Roles/AddRoleModal";
 import EditRoleModal from "../../../components/Roles/EditRoleModal";
@@ -30,9 +30,9 @@ import {
 } from "@mui/icons-material";
 
 const Roles = () => {
-  const [roles, setRoles] = useState<Role[string|null]>([]);
-  const [privileges, setPrivileges] = useState<Privilege[privileges|null]>([]);
-  const [filteredRoles, setFilteredRoles] = useState<Role[string|null]>([]);
+  const [roles, setRoles] = useState<Role[]>([]);
+  const [privileges, setPrivileges] = useState<Privilege[]>([]);
+  const [filteredRoles, setFilteredRoles] = useState<Role[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [menuAnchor, setMenuAnchor] = useState<null | HTMLElement>(null);
   const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
@@ -93,7 +93,7 @@ const pageData = useMemo(() => {
   return filteredRoles.slice(start, start + pageSize);
 }, [filteredRoles, page, pageSize]);
 
-  const formatDate = (value) => {
+  const formatDate = (value:string) => {
     if (!value) return '';
     const d = new Date(value);
     if (!isNaN(d.getTime())) {
@@ -104,7 +104,7 @@ const pageData = useMemo(() => {
   };
 
   // Menu handlers
-  const handleMenuOpen = (event, id) => {
+  const handleMenuOpen = (event:any, id:number) => {
     setMenuAnchor(event.currentTarget);
     setSelectedRoleId(id);
   };
@@ -300,14 +300,14 @@ const handleConfirmDelete = async () => {
       <AddRoleModal
         open={addDialogOpen}
         onClose={() => setAddDialogOpen(false)}
-        onSubmit={async (data) => {
-          const payload = {
+        onSubmit={async (data: { name: string; description: string; privileges?: string[] }) => {
+          const payload:CreateRoleRequest = {
             roleName: data.name,
             roleDescription: data.description,
             createdAt: new Date().toISOString(),
             privilegeIds: (data.privileges || [])
-              .map((pName) => privileges.find((p) => p.name === pName)?.id)
-              .filter((id) => typeof id === 'number'),
+              .map((pName:any) => privileges.find((p) => p.name === pName)?.id)
+              .filter((id:any) => typeof id === 'number'),
           };
           try {
             const result = await roleApi.createRole(payload);
@@ -329,9 +329,9 @@ const handleConfirmDelete = async () => {
               setFilteredRoles((prev) => [newRole, ...prev]);
             }
             setAddDialogOpen(false);
-          } catch (e) {
+          } catch (e:any) {
             console.error("Failed to create role:", e);
-            alert(e?.message || 'Failed to create role');
+            alert(e || 'Failed to create role');
           }
         }}
       />
@@ -344,18 +344,18 @@ const handleConfirmDelete = async () => {
           setEditRoleData(null);
         }}
         role={editRoleData}
-        onSubmit={async (updatedData) => {
+        onSubmit={async (updatedData:Role) => {
           if (!editRoleData) return;
 
           try {
             // Prepare the payload for the API call
-            const payload = {
+            const payload:CreateRoleRequest = {
               roleName: updatedData.name,
               roleDescription: updatedData.description,
               createdAt: editRoleData.createdAt,
               privilegeIds: (updatedData.privileges || [])
                 .map((pName) => privileges.find((p) => p.name === pName)?.id)
-                .filter((id) => typeof id === 'number'),
+                .filter((id): id is number => typeof id === 'number'),
             };
 
             // Call the API to update the role
@@ -387,9 +387,10 @@ const handleConfirmDelete = async () => {
 
             setEditDialogOpen(false);
             setEditRoleData(null);
-          } catch (e) {
+          } catch (e:any) {
             console.error("Failed to update role:", e);
-            alert(e?.message || 'Failed to update role');
+            // alert(e?.message || 'Failed to update role');
+            alert(e || 'Failed to update role');
           }
         }}
       />

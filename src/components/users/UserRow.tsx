@@ -36,7 +36,7 @@ import { useAuth } from "../../context/AuthContext"; // Importing useAuth
 //   address?: string;
 // }
 
-const fullName = (u) => `${u.firstName} ${u.lastName}`;
+const fullName = (u:any) => `${u.firstName} ${u.lastName}`;
 
 // interface Props {
 //   user: User;
@@ -87,7 +87,7 @@ const UserRow = ({ user, onEdit, onToggleStatus, onDelete }) => {
   const menuOpen = Boolean(anchorEl);
   const { hasPrivilege } = useAuth(); // Accessing hasPrivilege from AuthContext
 
-  const handleMenuClick = (event) => {
+  const handleMenuClick = (event:any) => {
     setAnchorEl(event.currentTarget);
   };
 

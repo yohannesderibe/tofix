@@ -125,7 +125,7 @@ console.log("📦 Paginated Categories:", paginatedCategories);
 
       setEditIndex(null);
       setEditCategoryData(null);
-      alert("✅ Category updated successfully!");
+      // alert("✅ Category updated successfully!");
     } catch (error: any) {
       console.error("❌ Failed to update category:", error);
       alert(`❌ ${error.message || "Error updating category"}`);

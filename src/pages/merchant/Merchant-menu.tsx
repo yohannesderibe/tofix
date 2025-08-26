@@ -72,16 +72,19 @@ const MenuManager = () => {
  
 
   // ✅ Toggle Status
-  const handleToggleStatus = async (item: MenuItem) => {
-    try {
-      const isActive = item.status !== "Available"; // Toggle between true/false
-      const token = localStorage.getItem("token") || "";
-      await menuApi.toggleActiveStatus(item.id, isActive, token);
-      await fetchMenus();
-    } catch (error) {
-      console.error("❌ Failed to toggle status:", error);
-    }
-  };
+const handleToggleStatus = async (item: MenuItem) => {
+  try {
+    const isActive = item.status === "Available"; // Current status
+    const newStatus = !isActive; // Toggle to the opposite status
+    console.log("Toggling status for item:", item.id, "Current status:", item.status, "New status:", newStatus);
+    const token = localStorage.getItem("token") || "";
+    console.log("Using token:", token);
+    await menuApi.toggleActiveStatus(item.id, newStatus, token);
+    await fetchMenus();
+  } catch (error) {
+    console.error("❌ Failed to toggle status:", error);
+  }
+};
 
   // ✅ Toggle Special
   const handleToggleSpecial = async (item: MenuItem) => {
@@ -171,11 +174,13 @@ const handleEdit = (item: MenuItem) => {
             onMenuClose={handleMenuClose}
             onEdit={() => handleEdit(item)}
             onToggleSpecial={() => handleToggleSpecial(item)}
-            onStatusToggle={( isActive) =>
-              handleToggleStatus({ ...item, status: isActive ? "Available" : "Unavailable" })
+            onStatusToggle={(id, currentStatus) =>
+              handleToggleStatus({ ...item, status: currentStatus ? "Available" : "Unavailable" })
             }
-            onDeleteSuccess={() => fetchMenus()}
-            onView={() => {}}
+  onDeleteSuccess={(id) => {
+    setMenuItems((prev) => prev.filter((m) => m.id !== id));
+  }}
+              onView={() => {}}
             onQRManage={() => {}}
             onCategory={() => {}}
             onMenuManage={() => {}}

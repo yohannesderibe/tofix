@@ -11,36 +11,36 @@ import {
   IconButton,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+// import  { type AddRoleModalProps} from "../../types/Role";
 
-interface AddRoleModalProps {
-  open: boolean;
-  onClose: () => void;
-  onSubmit: (data: {
-    name: string;
-    description: string;
-    privileges: string[];
-  }) => void;
-}
-
-const privilegeGroups: Record<string, string[]> = {
-  "View Privileges": ["View Users", "View Merchants", "View Menu", "View Categories"],
-  "Add Privileges": ["Add User", "Add Merchant", "Add Menu Item", "Add Category"],
-  "Update Privileges": ["Update User", "Update Merchant", "Update Menu Item", "Update Category"],
-  "Delete Privileges": ["Delete User", "Delete Merchant", "Delete Menu Item", "Delete Category"],
+// interface AddRoleModalProps {
+//   open: boolean;
+//   onClose: () => void;
+//   onSubmit: (data: {
+//     name: string;
+//     description: string;
+//     privileges: string[];
+//   }) => void;
+// }
+const privilegeGroups = {
+  "View Privileges": ["View Users", "View Merchants"],
+  "Add Privileges": ["Add User", "Add Merchant"],
+  "Update Privileges": ["Update User", "Update Merchant"],
+  "Delete Privileges": ["Delete User", "Delete Merchant"],
 };
 
-const AddRoleModal: React.FC<AddRoleModalProps> = ({ open, onClose, onSubmit }) => {
+const AddRoleModal = ({ open, onClose, onSubmit }) => {
   const [roleTitle, setRoleTitle] = useState("");
   const [roleRemarks, setRoleRemarks] = useState("");
-  const [selectedPrivileges, setSelectedPrivileges] = useState<string[]>([]);
+  const [selectedPrivileges, setSelectedPrivileges] = useState<string[string|null]>([]);
 
-  const handlePrivilegeClick = (priv: string) => {
+  const handlePrivilegeClick = (priv) => {
     if (!selectedPrivileges.includes(priv)) {
       setSelectedPrivileges([...selectedPrivileges, priv]);
     }
   };
 
-  const handleRemovePrivilege = (priv: string) => {
+  const handleRemovePrivilege = (priv) => {
     setSelectedPrivileges(selectedPrivileges.filter((p) => p !== priv));
   };
 

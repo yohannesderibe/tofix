@@ -44,18 +44,26 @@ if (login) {
 
 const roleRaw = response.user.role;
 const role = (roleRaw || '').toLowerCase();
+// if (role === 'merchant') {
+//   navigate('/merchant-dash');
+// } else if (role === "superadmin") {
+//    navigate('/admin-dash');
+// } else if (role === 'admin') {
+//   setError('Admin role is not supported yet');
+// } else if( role === response.user.role) {
+//    navigate('/admin-merchant');
+// }else {
+//   setError('Unknown user role');
+// }
 if (role === 'merchant') {
   navigate('/merchant-dash');
 } else if (role === "superadmin") {
    navigate('/admin-dash');
 } else if (role === 'admin') {
   setError('Admin role is not supported yet');
-} else if( role === response.user.role) {
-   navigate('/admin-dash');
-}else {
-  setError('Unknown user role');
+} else {
+   navigate('/admin-merchant');
 }
-
     } catch (err: any) {
       setError(err.message || 'Login failed');
     } finally {

@@ -142,7 +142,9 @@ const EditMerchantModal: React.FC<EditMerchantModalProps> = ({
                 }}
               />
               <div>
-                <Button variant="outlined" component="label">
+                <Button variant="outlined" 
+                  sx={{ backgroundColor: "#22c55e", "&:hover": { backgroundColor: "#16a34a" } }} // Tailwind green-500
+                component="label">
                   Replace Logo
                   <input
                     type="file"
@@ -169,11 +171,12 @@ const EditMerchantModal: React.FC<EditMerchantModalProps> = ({
         </div>
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose}>Cancel</Button>
+        <Button onClick={onClose}
+        >Cancel</Button>
         <Button
           onClick={handleSave}
           variant="contained"
-          className="bg-green-500"
+  sx={{ backgroundColor: "#22c55e", "&:hover": { backgroundColor: "#16a34a" } }} // Tailwind green-500
         >
           Save
         </Button>

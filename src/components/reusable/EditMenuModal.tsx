@@ -45,36 +45,40 @@ const EditMenuModal: React.FC<Props> = ({ item, onClose, onSubmit }) => {
     if (file) setImage(file);
   };
 
-  const handleSubmit = async () => {
-    if (!itemName.trim() || !categoryId || !price.trim() || isNaN(Number(price))) {
-      alert("Please fill in all fields properly: Name, Category, Price.");
-      return;
-    }
+const handleSubmit = async () => {
+  if (!itemName.trim() || !categoryId || !price.trim() || isNaN(Number(price))) {
+    alert("Please fill in all fields properly: Name, Category, Price.");
+    return;
+  }
 
-    const formData = new FormData();
-    formData.append("Name", itemName.trim());
-    formData.append("CategoryId", categoryId);
-    formData.append("Ingredients", ingredients.trim());
-    formData.append("Price", price.trim());
-    formData.append("Status", "Available");
+  const formData = new FormData();
+  formData.append("Name", itemName.trim());
+  formData.append("CategoryId", categoryId);
+  formData.append("Ingredients", ingredients.trim());
+  formData.append("Price", price.trim());
+  formData.append("Status", "Available");
 
-    if (image) {
-      formData.append("ImageFile", image);
-    }
+  if (image) {
+    formData.append("ImageFile", image);
+  } else {
+    // Send old photo if backend requires it
+    formData.append("Photo", item.photo);
+  }
 
-    try {
-      await menuApi.updateMenuItem(item.id, formData);
-      setIsSuccess(true);
-      setTimeout(() => {
-        setIsSuccess(false);
-        onSubmit();
-        onClose();
-      }, 1500);
-    } catch (error: any) {
-      console.error("❌ Failed to update item", error);
-      alert("❌ Update failed. Please make sure all fields are valid.");
-    }
-  };
+  try {
+    await menuApi.updateMenuItem(item.id, formData);
+    setIsSuccess(true);
+    setTimeout(() => {
+      setIsSuccess(false);
+      onSubmit();
+      onClose();
+    }, 1500);
+  } catch (error: any) {
+    console.error("❌ Failed to update item", error);
+    alert("❌ Update failed. Please make sure all fields are valid.");
+  }
+};
+
 
   return (
 <div className="fixed inset-0 z-[9999] flex items-center justify-center backdrop-blur-sm bg-black/10 px-4">
@@ -91,7 +95,7 @@ const EditMenuModal: React.FC<Props> = ({ item, onClose, onSubmit }) => {
           <h2 className="text-xl font-bold mb-6 text-gray-800">Edit Menu Item</h2>
 
           {/* Image Dropzone */}
-          <div className="border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center py-10 text-center mb-6">
+          <div className="border-2 border-dashed border-green-500 rounded-lg flex flex-col items-center justify-center py-10 text-center mb-6">
             <label className="cursor-pointer flex flex-col items-center justify-center">
               <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
               <div className="text-gray-400 mb-2">
@@ -114,7 +118,7 @@ const EditMenuModal: React.FC<Props> = ({ item, onClose, onSubmit }) => {
               value={itemName}
               onChange={(e) => setItemName(e.target.value)}
               placeholder="Enter item name"
-              className="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-green-500"
+              className="w-full border border-green-500 rounded-md px-4 py-3 focus:outline-none focus:border-green-500"
             />
           </div>
 
@@ -126,7 +130,7 @@ const EditMenuModal: React.FC<Props> = ({ item, onClose, onSubmit }) => {
                aria-label="identifier"
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-green-500"
+                className="w-full border border-green-500 rounded px-4 py-3 focus:outline-none focus:border-green-500"
               >
                 <option value="">Select item category</option>
                 {categories.map((cat) => (
@@ -138,7 +142,7 @@ const EditMenuModal: React.FC<Props> = ({ item, onClose, onSubmit }) => {
             </div>
             <div className="flex-1">
               <label className="block text-sm font-medium mb-1 text-gray-700">Price <span className="text-red-500">*</span></label>
-              <div className="flex rounded-md border border-gray-300 focus-within:border-green-500">
+              <div className="flex rounded-md border border-green-500 focus-within:border-green-500">
                 <span className="flex items-center px-3 text-gray-500 bg-gray-50 border-r border-gray-300">$</span>
                 <input
                   type="number"
@@ -159,7 +163,7 @@ const EditMenuModal: React.FC<Props> = ({ item, onClose, onSubmit }) => {
               value={ingredients}
               onChange={(e) => setIngredients(e.target.value)}
               placeholder="Write item ingredients"
-              className="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:border-green-500"
+              className="w-full border border-green-500 rounded-md px-4 py-3 focus:outline-none focus:border-green-500"
               rows={3}
             />
           </div>

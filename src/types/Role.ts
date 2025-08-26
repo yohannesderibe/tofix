@@ -6,4 +6,3 @@ export interface Role {
   status?: string; // Add optional 'status' if you want to use it
   privileges?: string[];
 }
-
