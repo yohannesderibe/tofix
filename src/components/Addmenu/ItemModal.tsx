@@ -89,7 +89,7 @@ const [isSuccess, setIsSuccess] = useState(false);
           <h2 className="text-lg font-semibold mb-4">Add New Item</h2>
 
           {/* Upload Box */}
-          <div className="border-2 border-dashed border-gray-300 rounded-lg h-40 mb-6 flex flex-col items-center justify-center text-gray-500 text-sm relative">
+          <div className="border-2 border-dashed border-green-300 rounded-lg h-40 mb-6 flex flex-col items-center justify-center text-gray-500 text-sm relative">
             <input
               type="file"
               accept="image/*"
@@ -112,8 +112,8 @@ const [isSuccess, setIsSuccess] = useState(false);
       </button>
               </div>
             ) : (
-            <label htmlFor="upload" className="cursor-pointer text-center w-full h-full flex flex-col items-center justify-center">
-              <div className="flex flex-col items-center">
+            <label htmlFor="upload" className="cursor-pointer text-center w-full h-full flex flex-col items-center justify-center ">
+              <div className="flex flex-col items-center border-green-400">
                 <span className="text-4xl">🖼</span>
                 <p className="mt-2">
                   Drop logo here or <span className="text-green-600">browse</span>
@@ -146,7 +146,7 @@ const [isSuccess, setIsSuccess] = useState(false);
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full border border-gray-300 rounded-md px-4 py-2"
+                className="w-full border  rounded-md px-4 py-2 border-green-400"
                 aria-label="categoryId"
               >
                 <option value="">Select item category</option>
@@ -159,11 +159,11 @@ const [isSuccess, setIsSuccess] = useState(false);
             </div>
 
             <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-gray-700 mb-1 ">
                 Price <span className="text-red-500">*</span>
               </label>
               <div className="flex">
-                <span className="flex items-center px-3 bg-gray-100 border border-r-0 border-gray-300 rounded-l-md text-sm text-gray-500">
+                <span className="flex items-center px-3 bg-gray-100 border border-r-0 border-green-400 rounded-l-md text-sm text-gray-500">
                   ETB
                 </span>
                 <input
@@ -171,7 +171,7 @@ const [isSuccess, setIsSuccess] = useState(false);
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                   placeholder="Enter item price"
-                  className="w-full border border-gray-300 rounded-r-md px-4 py-2"
+                  className="w-full border border-green-400 rounded-r-md px-4 py-2"
                 />
               </div>
             </div>
@@ -187,7 +187,7 @@ const [isSuccess, setIsSuccess] = useState(false);
               onChange={(e) => setIngredients(e.target.value)}
               placeholder="Write item Ingredients"
               rows={3}
-              className="w-full border border-gray-300 rounded-md px-4 py-2"
+              className="w-full border border-green-300 rounded-md px-4 py-2"
             />
           </div>
 

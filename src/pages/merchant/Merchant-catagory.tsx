@@ -17,7 +17,8 @@ const CategoryPage = () => {
   const [open, setOpen] = useState(false);
   const [, setCategories] = useState<Category[]>([]);
   const [refreshTrigger, setRefreshTrigger] = useState(0); // Add refresh trigger
-
+  const [isSuccess, setIsSuccess] = useState(false); // success state
+ 
   // Function to trigger table refresh
   const refreshTable = () => {
     setRefreshTrigger(prev => prev + 1);
@@ -50,7 +51,13 @@ const CategoryPage = () => {
       refreshTable();
       
       // Show success message
-      alert("✅ Category added successfully!");
+// Show success overlay
+setIsSuccess(true);
+
+// Auto-hide overlay after 2s
+setTimeout(() => {
+  setIsSuccess(false);
+}, 2000);
 
     } catch (error:any) {
       if (error.response?.status === 401) {
@@ -135,6 +142,17 @@ const CategoryPage = () => {
           </div>
         </div>
       )}
+
+{isSuccess && (
+  <div className="fixed inset-0 bg-white/90 flex items-center justify-center z-[99999]">
+    <div className="text-center animate-fade-in">
+      <div className="text-green-600 text-5xl mb-4">✅</div>
+      <p className="text-lg font-semibold">Category added successfully!</p>
+    </div>
+  </div>
+)}
+
+
     </div>
   );
 };

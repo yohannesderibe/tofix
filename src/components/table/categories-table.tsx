@@ -31,7 +31,7 @@ interface CategoryTableProps {
   onDataChange?: (categories: Category[]) => void;
 }
 
-const BASE_URL = "https://localhost:7248/";
+// const BASE_URL = "https://localhost:7248/";
 
 const CategoryTable: React.FC<CategoryTableProps> = ({
   search = "",
@@ -142,7 +142,8 @@ console.log("📦 Paginated Categories:", paginatedCategories);
               console.log("📦 Row data:", row); // <-- ADD THIS LINE
 
           const imageUrl = row.imageUrl
-            ? `${BASE_URL}${row.imageUrl}`
+            ? `${row.imageUrl}`
+            //`${BASE_URL}${row.imageUrl}`
             : null;
 
           return (

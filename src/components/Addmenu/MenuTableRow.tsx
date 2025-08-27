@@ -47,7 +47,7 @@ interface MenuItemData {
   isSpecial: boolean;
 }
 
-const BASE_URL = "https://localhost:7248/";
+// const BASE_URL = "https://localhost:7248/";
 
 const MenuTableRow: React.FC<Props> = ({
   item,
@@ -66,7 +66,8 @@ const MenuTableRow: React.FC<Props> = ({
   onDeleteSuccess, // ✅ received here
 }) => {
   const [deleteModalOpen, setDeleteModalOpen] = React.useState(false);
-  const fullImageUrl = `${BASE_URL}${item.imageUrl}`;
+  const fullImageUrl = `${item.imageUrl}`;
+ //  const fullImageUrl = `${BASE_URL}${item.imageUrl}`;
 
   const handleDeleteClick = () => {
     setDeleteModalOpen(true);

@@ -52,7 +52,7 @@ const CategoryForm: React.FC<Props> = ({ onSubmit, onClose }) => {
       {error && <div className="text-red-500 mb-2">{error}</div>}
 
       {/* Image upload */}
-      <div className="border border-dashed p-4 mb-4 rounded text-center text-sm text-gray-500">
+      <div className="border border-dashed p-4 mb-4 rounded text-center text-sm text-gray-500 border-green-500">
         <label className="cursor-pointer">
           📷 {imageUrl ? imageUrl.name : "Drop logo here or browse"}
           <input
@@ -80,7 +80,7 @@ const CategoryForm: React.FC<Props> = ({ onSubmit, onClose }) => {
           Category Name <span className="text-red-500">*</span>
         </label>
         <input
-          className="border rounded w-full p-2 focus:ring focus:ring-green-500"
+          className="border rounded w-full p-2 focus:ring focus:ring-green-500 border-green-400"
           placeholder="Enter category name"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -93,7 +93,7 @@ const CategoryForm: React.FC<Props> = ({ onSubmit, onClose }) => {
           Category Description <span className="text-red-500">*</span>
         </label>
         <textarea
-          className="border rounded w-full p-2 focus:ring focus:ring-green-500"
+          className="border rounded w-full p-2 focus:ring focus:ring-green-500 border-green-500"
           placeholder="Write category description..."
           value={desc}
           onChange={(e) => setDesc(e.target.value)}

@@ -37,6 +37,8 @@ const MenuManager = () => {
   const [open, setOpen] = useState(false);
   const [anchorEls, setAnchorEls] = useState<(HTMLElement | null)[]>([]);
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
+  const [isSuccess, setIsSuccess] = useState(false); // success state
+
 
 
 

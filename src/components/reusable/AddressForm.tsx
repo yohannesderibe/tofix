@@ -20,6 +20,7 @@ interface AddressFormData {
 const AddressForm = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [isSuccess, setIsSuccess] = useState(false); // ✅ success state
 
   const [formData, setFormData] = useState<AddressFormData>({
     FullName: '',
@@ -96,10 +97,14 @@ const AddressForm = () => {
       }
 
       await addMerchant(formPayload);
+            setIsSuccess(true);
 
-      alert('✅ Merchant successfully added!');
-      localStorage.removeItem('merchantBusinessData');
-      navigate('/admin-merchant', { state: { justAdded: true } });
+   setTimeout(() => {
+        localStorage.removeItem('merchantBusinessData');
+        navigate('/admin-merchant', { state: { justAdded: true } });
+      }, 2000);
+            // localStorage.removeItem('merchantBusinessData');
+      // navigate('/admin-merchant', { state: { justAdded: true } });
     } catch (error) {
       console.error('❌ Submission failed:', error);
       alert('Failed to add merchant.');
@@ -120,6 +125,17 @@ const AddressForm = () => {
   };
 
   return (
+        <div className="relative">
+      {/* ✅ Success overlay */}
+      {isSuccess && (
+  <div className="absolute inset-0 bg-white/90 flex items-center justify-center z-[9999] rounded-lg">
+    <div className="text-center">
+      <div className="text-green-600 text-5xl mb-4">✅</div>
+      <p className="text-lg font-semibold">Merchant added successfully!</p>
+    </div>
+  </div>
+)}
+
     <form onSubmit={handleSubmit} className="space-y-6">
       <Card title="Business location address and contact">
         <div className="grid md:grid-cols-3 gap-4">
@@ -267,6 +283,7 @@ const AddressForm = () => {
         </button>
       </div>
     </form>
+    </div>
   );
 };
 

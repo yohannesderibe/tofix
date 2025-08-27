@@ -23,6 +23,9 @@ const Users: React.FC = () => {
   const [editingUser, setEditingUser] = useState<User | null>(null);
 
    const { hasPrivilege } = useAuth(); // Accessing hasPrivilege from AuthContext
+const [isSuccess, setIsSuccess] = useState(false);
+
+
 
   useEffect(() => {
     (async () => {
@@ -101,6 +104,10 @@ const Users: React.FC = () => {
         // update
         const updated = await updateUser(editingUser.id, payload);
         setData((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+
+        setIsSuccess(true);
+setTimeout(() => setIsSuccess(false), 2000);
+
       } else {
       // add - use role ID instead of name
         const newUser: User = {
@@ -115,6 +122,7 @@ const Users: React.FC = () => {
           createdAt: new Date().toISOString(),
           avatarUrl: "/images/avatar-placeholder-1.png",
           address: payload.address || "",
+          
         };
         
         // Validate role is provided
@@ -125,6 +133,10 @@ const Users: React.FC = () => {
         const added = await addUser(newUser);
         setData((prev) => [added, ...prev]);
         setPage(1);
+
+        setIsSuccess(true);
+setTimeout(() => setIsSuccess(false), 2000);
+
       }
     } catch (error: any) {
       console.error("Error saving user:", error);
@@ -149,7 +161,7 @@ const Users: React.FC = () => {
   ];
 
   return (
-    <div className="p-6">
+    <div className="p-6 relative">
       {/* <div className="flex items-center justify-between mb-6"> */}
    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-2 sm:gap-3">
   {/* Search bar */}
@@ -211,6 +223,17 @@ const Users: React.FC = () => {
         onSave={handleSave}
         isEdit={Boolean(editingUser)}
       />
+      {isSuccess && (
+  <div className="absolute inset-0 bg-white/90 flex items-center justify-center z-[9999] rounded-lg">
+    <div className="text-center animate-fade-in">
+      <div className="text-green-600 text-5xl mb-4">✅</div>
+      <p className="text-lg font-semibold">
+        {editingUser ? "User updated successfully!" : "User added successfully!"}
+      </p>
+    </div>
+  </div>
+)}
+
     </div>
   );
 };

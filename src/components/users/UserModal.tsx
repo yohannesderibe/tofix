@@ -149,7 +149,7 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
           </div>
         )}
 
-        <div className="flex items-center justify-between px-6 py-4 border-b">
+        <div className="flex items-center justify-between px-6 py-4 border-b bg-green-300" >
           <h3 className="text-xl font-semibold text-gray-900">
             {isEdit ? "Update User Information" : "Add New User"}
           </h3>
@@ -177,7 +177,7 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
                 <input
                   {...register("firstName", { required: "First name is required" })}
                   placeholder="Enter firstname"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md border-green-500"
                 />
               </div>
               {/* Last Name */}
@@ -188,7 +188,7 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
                 <input
                   {...register("lastName", { required: "Last name is required" })}
                   placeholder="Enter lastname"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md border-green-500"
                 />
               </div>
               {/* Mobile */}
@@ -199,14 +199,14 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
                 <div className="flex">
                   <select
                     aria-label="Country code"
-                    className="px-3 py-2 border border-gray-300 rounded-l-md bg-gray-50"
+                    className="px-3 py-2 border border-gray-300 rounded-l-md bg-gray-50 border-green-400"
                   >
                     <option>+251</option>
                   </select>
                   <input
                     {...register("phone", { required: "Phone required" })}
                     placeholder="Enter phone number"
-                    className="flex-1 px-3 py-2 border-t border-b border-r border-gray-300 rounded-r-md"
+                    className="flex-1 px-3 py-2 border-t border-b border-r border-gray-300 rounded-r-md border-green-500"
                   />
                 </div>
               </div>
@@ -218,7 +218,7 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
                 <input
                   {...register("email", { required: "Email required" })}
                   placeholder="Enter email address"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md border-green-500"
                 />
               </div>
             </div>
@@ -233,7 +233,7 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
                   Role <span className="text-red-500">*</span>
                 </label>
                 {loading ? (
-                  <div className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50">
+                  <div className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 ">
                     Loading roles...
                   </div>
                 ) : error ? (
@@ -243,7 +243,7 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
                 ) : (
                   <select
                     {...register("role", { required: true })}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md border-green-500"
                     disabled={roles.length === 0}
                   >
                     <option value="">Select role</option>
@@ -262,7 +262,7 @@ const UserModal: React.FC<Props> = ({ open, onClose, initial, onSave, isEdit = f
                 <input
                   {...register("address")}
                   placeholder="Type your remark..."
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md border-green-500"
                 />
               </div>
             </div>

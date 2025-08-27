@@ -14,7 +14,7 @@ import { type Merchant, type MerchantsData } from "../../../types/Merchant";
 
 import styles from "./MerchantTable.module.css";
 
-const BASE_URL = "https://localhost:7248/";
+
 
 interface MerchantTableProps {
   merchants: MerchantsData;
@@ -178,7 +178,7 @@ const MerchantTable: React.FC<MerchantTableProps> = ({
             <TableCell>
               <img 
                 src={merchant.imageUrl && merchant.imageUrl !== 'N/A' 
-                  ? `${BASE_URL}${merchant.imageUrl}` 
+                  ? `${merchant.imageUrl}` 
                   : 'https://via.placeholder.com/50x50?text=No+Image'} 
                 alt={merchant.name} 
                 className="w-8 h-8 rounded-full object-cover"
